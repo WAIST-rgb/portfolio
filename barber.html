@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КАБИНЕТ №4 — Барбершоп в Могилёве</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #121212;
+      --bg-card: #1C1C1E;
+      --bg-card-hover: #242428;
+      --text-primary: #F2F2F2;
+      --text-secondary: #A1A1AA;
+      --accent: #D4AF37;
+      --accent-hover: #E5C158;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --success-bg: rgba(34, 197, 94, 0.14);
+      --success-text: #4ADE80;
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, .logo {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(18, 18, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background-color: var(--accent);
+      color: #121212;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 80px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08), transparent 50%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.08;
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 36px;
+    }
+
+    .hero-meta span strong {
+      color: var(--text-primary);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      background-color: var(--bg-card-hover);
+      border-color: rgba(212, 175, 55, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .service-info h3 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    .service-duration {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .service-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .service-price {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .service-hint {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Masters Grid */
+    .masters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .master-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      transition: var(--transition);
+    }
+
+    .master-card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .master-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .master-card h3 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+    }
+
+    .master-role {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Booking Form */
+    .booking-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .submit-row {
+      margin-top: 24px;
+    }
+
+    .submit-row .btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    .confirm-msg {
+      display: none;
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.94rem;
+      font-weight: 500;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+    }
+
+    .confirm-msg.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      padding: 44px 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-contacts a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-pill {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .services-grid,
+      .masters-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .master-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .master-card .btn {
+        width: 100%;
+      }
+
+      .booking-box {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">КАБИНЕТ <span>№4</span></a>
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#masters">Мастера</a>
+        <a href="#booking">Запись</a>
+      </nav>
+      <a href="#booking" class="btn btn-gold btn-sm">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Барбершоп • Могилёв</span>
+        <h1>Мужские стрижки и классическое бритьё в центре Могилёва</h1>
+        <div class="hero-meta">
+          <span>Адрес: <strong>ул. Первомайская, 42</strong></span>
+          <span>График: <strong>Ежедневно 10:00 – 21:00</strong></span>
+        </div>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-gold">Записаться онлайн</a>
+          <a href="#services" class="btn btn-outline">Смотреть прайс</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Прайс-лист услуг</h2>
+          <p class="section-sub">Нажмите на любую услугу, чтобы сразу подставить её в форму записи.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-service="Мужская стрижка (35 BYN)">
+            <div class="service-info">
+              <h3>Мужская стрижка</h3>
+              <span class="service-duration">Длительность: 45 мин • Мытьё головы и укладка включены</span>
+            </div>
+            <div class="service-right">
+              <span class="service-price">35 BYN</span>
+              <span class="service-hint">Выбрать →</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-service="Моделирование бороды (25 BYN)">
+            <div class="service-info">
+              <h3>Моделирование бороды</h3>
+              <span class="service-duration">Длительность: 30 мин • Оформление контуров и уход маслом</span>
+            </div>
+            <div class="service-right">
+              <span class="service-price">25 BYN</span>
+              <span class="service-hint">Выбрать →</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-service="Комплекс «Стрижка + Борода» (50 BYN)">
+            <div class="service-info">
+              <h3>Комплекс «Стрижка + Борода»</h3>
+              <span class="service-duration">Длительность: 75 мин • Выгода 10 BYN на полный образ</span>
+            </div>
+            <div class="service-right">
+              <span class="service-price">50 BYN</span>
+              <span class="service-hint">Выбрать →</span>
+            </div>
+          </article>
+
+          <article class="service-card" data-service="Королевское бритьё опасной бритвой (30 BYN)">
+            <div class="service-info">
+              <h3>Королевское бритьё опасной бритвой</h3>
+              <span class="service-duration">Длительность: 40 мин • Распаривание горячим полотенцем</span>
+            </div>
+            <div class="service-right">
+              <span class="service-price">30 BYN</span>
+              <span class="service-hint">Выбрать →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="masters">
+      <div class="container">
+        <div class="section-head">
+          <h2>Наши мастера</h2>
+          <p class="section-sub">Выберите барбера, к которому хотите попасть на кресло.</p>
+        </div>
+
+        <div class="masters-grid">
+          <div class="master-card">
+            <div class="master-left">
+              <div class="avatar">А</div>
+              <div>
+                <h3>Артём</h3>
+                <span class="master-role">Старший барбер • Опыт 6 лет</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm select-master" data-master="Артём (Старший барбер)">Выбрать мастера</button>
+          </div>
+
+          <div class="master-card">
+            <div class="master-left">
+              <div class="avatar">М</div>
+              <div>
+                <h3>Максим</h3>
+                <span class="master-role">Барбер • Опыт 4 года</span>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm select-master" data-master="Максим (Барбер)">Выбрать мастера</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking" style="border-bottom: none;">
+      <div class="container">
+        <div class="booking-box">
+          <h2>Онлайн-запись</h2>
+          <p class="section-sub">Оставьте контакты, и администратор подтвердит ваше время за 5 минут.</p>
+
+          <form id="booking-form">
+            <div class="form-grid">
+              <div class="field">
+                <label for="client-name">Ваше имя</label>
+                <input type="text" id="client-name" placeholder="Алексей" required>
+              </div>
+
+              <div class="field">
+                <label for="client-phone">Телефон</label>
+                <input type="tel" id="client-phone" placeholder="+375 (29) 000-00-00" required>
+              </div>
+
+              <div class="field">
+                <label for="service-select">Услуга</label>
+                <select id="service-select">
+                  <option value="Мужская стрижка (35 BYN)">Мужская стрижка (35 BYN)</option>
+                  <option value="Моделирование бороды (25 BYN)">Моделирование бороды (25 BYN)</option>
+                  <option value="Комплекс «Стрижка + Борода» (50 BYN)">Комплекс «Стрижка + Борода» (50 BYN)</option>
+                  <option value="Королевское бритьё опасной бритвой (30 BYN)">Королевское бритьё опасной бритвой (30 BYN)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="master-select">Мастер</label>
+                <select id="master-select">
+                  <option value="Артём (Старший барбер)">Артём (Старший барбер)</option>
+                  <option value="Максим (Барбер)">Максим (Барбер)</option>
+                  <option value="Любой свободный мастер">Любой свободный мастер</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="visit-time">Удобные дата и время</label>
+                <input type="datetime-local" id="visit-time" required>
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button type="submit" class="btn btn-gold">Подтвердить запись</button>
+            </div>
+
+            <div class="confirm-msg" id="confirm-msg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-contacts">
+        <strong style="color: var(--text-primary);">Барбершоп «КАБИНЕТ №4»</strong>
+        <span>г. Могилёв, ул. Первомайская, 42 • Ежедневно 10:00 – 21:00</span>
+        <a href="tel:+375295114404">+375 (29) 511-44-04</a>
+      </div>
+
+      <div class="socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill">Instagram</a>
+        <a href="https://t.me" target="_blank" rel="noopener" class="social-pill">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const serviceSelect = document.getElementById('service-select');
+    const masterSelect = document.getElementById('master-select');
+    const bookingSection = document.getElementById('booking');
+
+    // Выбор услуги по клику на карточку
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', () => {
+        serviceSelect.value = card.dataset.service;
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Выбор мастера по клику на кнопку
+    document.querySelectorAll('.select-master').forEach(btn => {
+      btn.addEventListener('click', () => {
+        masterSelect.value = btn.dataset.master;
+        bookingSection.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Обработка отправки формы
+    const form = document.getElementById('booking-form');
+    const confirmMsg = document.getElementById('confirm-msg');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const service = serviceSelect.value;
+      const master = masterSelect.value;
+      const rawTime = document.getElementById('visit-time').value;
+      const formattedTime = rawTime ? rawTime.replace('T', ' в ') : 'выбранное время';
+
+      confirmMsg.textContent = `Запись подтверждена! ${name}, ждём вас ${formattedTime}. Услуга: ${service}, мастер: ${master}.`;
+      confirmMsg.classList.add('show');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

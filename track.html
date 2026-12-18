@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseTrack — Умный трекер бега и восстановления</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121216;
+      --surface-hover: #18181E;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --accent: #10B981;
+      --accent-glow: rgba(16, 185, 129, 0.25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 9, 11, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      color: #052E16;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052E16;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: #34D399;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: var(--surface-hover);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 80px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14), transparent 55%);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34D399;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 820px;
+      margin: 0 auto 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 580px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 780px;
+      margin: 64px auto 0;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Calculator Section */
+    section { padding: 80px 0; }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin: 0 0 40px;
+      max-width: 540px;
+    }
+
+    .calc-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .input-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .input-group label strong { color: var(--text); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .result-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .res-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .res-item strong {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Pricing */
+    .billing-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 36px;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      color: #052E16;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .plan:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .plan.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.12);
+    }
+
+    .plan h3 { margin: 0 0 8px; font-size: 1.25rem; }
+    .plan-price { font-size: 2.4rem; font-weight: 800; margin: 16px 0; }
+    .plan-price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .plan ul { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.92rem; }
+    .plan li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .calc-box, .pricing-grid, .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-icon">P</span> PulseTrack</div>
+      <div class="nav-links">
+        <a href="#calculator">Калькулятор темпа</a>
+        <a href="#pricing">Тарифы</a>
+      </div>
+      <a href="#pricing" class="btn btn-primary">Попробовать бесплатно</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">Версия 2.4 • Синхронизация с Garmin и Apple Watch</span>
+        <h1>Тренируйтесь точнее с аналитикой пульса и восстановления</h1>
+        <p>Персональные беговые планы, прогноз времени на марафон и контроль перетренированности в одном минималистичном приложении.</p>
+        <div class="hero-btns">
+          <a href="#pricing" class="btn btn-primary">Начать 14 дней бесплатно</a>
+          <a href="#calculator" class="btn btn-ghost">Рассчитать свой темп</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>48 000+</strong><span>активных бегунов</span></div>
+          <div class="metric"><strong>99.4%</strong><span>точность прогноза темпа</span></div>
+          <div class="metric"><strong>4.9 ★</strong><span>рейтинг в App Store</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <h2 class="section-title">Интерактивный калькулятор пробежки</h2>
+        <p class="section-sub">Двигайте ползунки дистанции и времени, чтобы мгновенно рассчитать средний темп, скорость и расход калорий.</p>
+        <div class="calc-box">
+          <div class="inputs">
+            <div class="input-group">
+              <label>Дистанция: <strong id="dist-val">10 км</strong></label>
+              <input type="range" id="dist" min="1" max="42" value="10">
+            </div>
+            <div class="input-group">
+              <label>Время пробежки: <strong id="time-val">50 мин</strong></label>
+              <input type="range" id="time" min="5" max="300" value="50">
+            </div>
+            <div class="input-group">
+              <label>Ваш вес: <strong id="weight-val">72 кг</strong></label>
+              <input type="range" id="weight" min="45" max="120" value="72">
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="res-item">
+              <span>Средний темп</span>
+              <strong id="res-pace">5:00 /км</strong>
+            </div>
+            <div class="res-item">
+              <span>Скорость</span>
+              <strong id="res-speed">12.0 км/ч</strong>
+            </div>
+            <div class="res-item">
+              <span>Расход энергии</span>
+              <strong id="res-kcal">720 ккал</strong>
+            </div>
+            <div class="res-item">
+              <span>Пульсовая зона</span>
+              <strong id="res-zone">Зона 3 (Аэробная)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">Простые и прозрачные тарифы</h2>
+        <p class="section-sub">Переключите на годовую оплату, чтобы сэкономить 30%.</p>
+
+        <div class="billing-toggle">
+          <button class="toggle-btn active" data-period="month">Помесячно</button>
+          <button class="toggle-btn" data-period="year">На год (-30%)</button>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="plan">
+            <div>
+              <h3>Старт</h3>
+              <p style="color: var(--muted); font-size: 0.9rem;">Для первых пробежек и ведения дневника.</p>
+              <div class="plan-price" data-month="0 BYN" data-year="0 BYN">0 BYN <small>/ навсегда</small></div>
+              <ul>
+                <li>Запись пробежек по GPS</li>
+                <li>Базовая статистика за неделю</li>
+                <li>Калькулятор темпа и калорий</li>
+              </ul>
+            </div>
+            <a href="#calculator" class="btn btn-ghost">Выбрать Старт</a>
+          </div>
+
+          <div class="plan featured">
+            <div>
+              <h3>Про Атлет</h3>
+              <p style="color: var(--muted); font-size: 0.9rem;">Полная аналитика пульса и умные планы.</p>
+              <div class="plan-price" data-month="19 BYN" data-year="13 BYN">19 BYN <small>/ мес</small></div>
+              <ul>
+                <li>Адаптивный план подготовки на 10/21/42 км</li>
+                <li>Индекс восстановления и усталости</li>
+                <li>Автосинхронизация с Garmin / Apple Watch</li>
+                <li>Экспорт тренировок в GPX и FIT</li>
+              </ul>
+            </div>
+            <a href="#calculator" class="btn btn-primary">Попробовать 14 дней</a>
+          </div>
+
+          <div class="plan">
+            <div>
+              <h3>Клуб / Тренер</h3>
+              <p style="color: var(--muted); font-size: 0.9rem;">Для беговых клубов и персональных тренеров.</p>
+              <div class="plan-price" data-month="49 BYN" data-year="34 BYN">49 BYN <small>/ мес</small></div>
+              <ul>
+                <li>До 25 спортсменов в команде</li>
+                <li>Конструктор интервальных тренировок</li>
+                <li>Единый дашборд прогресса группы</li>
+              </ul>
+            </div>
+            <a href="#calculator" class="btn btn-ghost">Подключить команду</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© 2026 PulseTrack App</span>
+    <span>Сделано для портфолио фронтенд-разработчика</span>
+  </footer>
+
+  <script>
+    const distEl = document.getElementById('dist');
+    const timeEl = document.getElementById('time');
+    const weightEl = document.getElementById('weight');
+
+    function calculateRun() {
+      const dist = Number(distEl.value);
+      const time = Number(timeEl.value);
+      const weight = Number(weightEl.value);
+
+      document.getElementById('dist-val').textContent = `${dist} км`;
+      document.getElementById('time-val').textContent = `${time} мин`;
+      document.getElementById('weight-val').textContent = `${weight} кг`;
+
+      const paceDecimal = time / dist;
+      const paceMin = Math.floor(paceDecimal);
+      const paceSec = Math.round((paceDecimal - paceMin) * 60).toString().padStart(2, '0');
+      const speed = (dist / (time / 60)).toFixed(1);
+      const kcal = Math.round(dist * weight * 1.036);
+
+      document.getElementById('res-pace').textContent = `${paceMin}:${paceSec} /км`;
+      document.getElementById('res-speed').textContent = `${speed} км/ч`;
+      document.getElementById('res-kcal').textContent = `${kcal} ккал`;
+
+      const zoneEl = document.getElementById('res-zone');
+      if (speed < 9.5) zoneEl.textContent = 'Зона 2 (Лёгкий бег)';
+      else if (speed <= 13) zoneEl.textContent = 'Зона 3 (Аэробная)';
+      else zoneEl.textContent = 'Зона 4 (Темповая)';
+    }
+
+    [distEl, timeEl, weightEl].forEach(el => el.addEventListener('input', calculateRun));
+    calculateRun();
+
+    const toggleBtns = document.querySelectorAll('.toggle-btn');
+    const prices = document.querySelectorAll('.plan-price');
+
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        toggleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const period = btn.dataset.period;
+        prices.forEach(p => {
+          const suffix = p.dataset[period] === '0 BYN' ? '/ навсегда' : '/ мес';
+          p.innerHTML = `${p.dataset[period]} <small>${suffix}</small>`;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
